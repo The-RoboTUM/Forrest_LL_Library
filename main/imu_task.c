@@ -12,7 +12,7 @@ motion_state_t latest_motion_state = {0};
 
 void imu_task(void * params){
     uint8_t * payload = (uint8_t *)(params);
-    const TickType_t period = pdMS_TO_TICKS(200); // 100 Hz
+    const TickType_t period = pdMS_TO_TICKS(10); // 100 Hz
     TickType_t last_wake_time = xTaskGetTickCount();
     #ifdef STATS_VARS
     int64_t  start_time = {0};

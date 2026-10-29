@@ -13,7 +13,7 @@
 SemaphoreHandle_t ll_semaphore = NULL;
 
 bool imu_stats = true;
-bool ethercat_stats = false;
+bool ethercat_stats = true;
 
 void app_main(void){
     ll_semaphore = xSemaphoreCreateMutex();
@@ -29,15 +29,15 @@ void app_main(void){
     ESC_reset();
 
 
-    // xTaskCreatePinnedToCore(
-    //     etherCat_task,
-    //     "ECAT TASK",
-    //     4096,
-    //     NULL,
-    //     2,
-    //     NULL,
-    //     0
-    // );
+    xTaskCreatePinnedToCore(
+        etherCat_task,
+        "ECAT TASK",
+        4096,
+        NULL,
+        2,
+        NULL,
+        0
+    );
 
     xTaskCreatePinnedToCore(
         imu_task,

@@ -56,6 +56,7 @@ motion_state_t decode_packet(uint8_t * packet,int total_len){ //potentially unsa
             latest_acc.y_acc = raw_y_acc/ACC_Q_POINT;
             latest_acc.z_acc = raw_z_acc/ACC_Q_POINT;
             acc_ready_flag = true;
+
             #ifdef ACC_DEBUG
                 log_linear_acceleration(&latest_acc);
             #endif
@@ -75,22 +76,23 @@ motion_state_t decode_packet(uint8_t * packet,int total_len){ //potentially unsa
             #endif
             break;
         default:
-            if(acc_ready_flag || vel_ready_flag){
-                if(xSemaphoreTake(ll_semaphore,portMAX_DELAY) == pdTRUE){
-                    if(imu_stats) cs_start = esp_timer_get_time();
-                    latest_motion_state.linear_acc = latest_acc;
-                    latest_motion_state.ang_vel = latest_ang_vel;
-                    if(imu_stats){
-                        cs_duration = esp_timer_get_time() - cs_start;
-                        ESP_LOGI("IMU TASK",COLOR_CYAN "Critical section : %lld",cs_duration);
-                    }
-                    xSemaphoreGive(ll_semaphore);
-                }
-                return latest_motion_state;
-            }
             break;
         }
     }
+
+    if(acc_ready_flag && vel_ready_flag){
+        if(xSemaphoreTake(ll_semaphore,portMAX_DELAY) == pdTRUE){
+            if(imu_stats) cs_start = esp_timer_get_time();
+            latest_motion_state.linear_acc = latest_acc;
+            latest_motion_state.ang_vel = latest_ang_vel;
+            if(imu_stats){
+                cs_duration = esp_timer_get_time() - cs_start;
+                ESP_LOGI("IMU TASK",COLOR_CYAN "Critical section : %lld",cs_duration);
+            }
+            xSemaphoreGive(ll_semaphore);
+        }
+        return latest_motion_state;
+    }        
     motion_state_t empty = {
         .linear_acc = {0xFFFF,0XFFFF,0xFFFF},
         .ang_vel = {0xFFFF,0xFFFF,0xFFFF}
