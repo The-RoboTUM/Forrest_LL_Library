@@ -26,7 +26,7 @@
 
 spi_device_handle_t etherCat_global_handle;
 
-static void basic_init(spi_device_handle_t *etherCat_handle){
+void basic_init(spi_device_handle_t *etherCat_handle){
     const spi_bus_config_t spi_bus_config = {
     .mosi_io_num = PIN_SPI_MOSI,
     .miso_io_num = PIN_SPI_MISO,
@@ -49,7 +49,7 @@ static void basic_init(spi_device_handle_t *etherCat_handle){
 
 
 
-static bool read_byte_test(spi_device_handle_t *etherCat_handle){
+bool read_byte_test(spi_device_handle_t *etherCat_handle){
     uint8_t rx_buffer[BUFFER_MIN] = {0};
     spi_transaction_t read_byte_test = {
         .cmd = READ,
@@ -67,7 +67,7 @@ static bool read_byte_test(spi_device_handle_t *etherCat_handle){
     return true;
 }
 
-static bool read_hw_cfg(spi_device_handle_t *etherCat_handle){
+bool read_hw_cfg(spi_device_handle_t *etherCat_handle){
     uint8_t rx_buffer[BUFFER_MIN] = {0};
     spi_transaction_t read_int_sts = {
         .cmd = READ,

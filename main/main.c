@@ -12,6 +12,11 @@
 
 SemaphoreHandle_t ll_semaphore = NULL;
 
+motion_state_t latest_motion_state = {
+    .linear_acc = {1,2,3},
+    .ang_vel = {3,4,5}
+};
+
 bool imu_stats = true;
 bool ethercat_stats = true;
 
@@ -24,10 +29,8 @@ void app_main(void){
     };
     esc_cfg_t default_config = {0};
     i2c_init();
-    imu_init(&motion_state_config);
+    //imu_init(&motion_state_config);
     ecat_slv_init(&default_config);
-    ESC_reset();
-
 
     xTaskCreatePinnedToCore(
         etherCat_task,
@@ -39,14 +42,14 @@ void app_main(void){
         0
     );
 
-    xTaskCreatePinnedToCore(
-        imu_task,
-        "IMU TASK",
-        4096,
-        payload,
-        1,
-        NULL,
-        0
-    );
+    // xTaskCreatePinnedToCore(
+    //     imu_task,
+    //     "IMU TASK",
+    //     4096,
+    //     payload,
+    //     1,
+    //     NULL,
+    //     0
+    // );
 
 }

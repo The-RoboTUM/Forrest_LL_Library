@@ -265,7 +265,6 @@ void ESC_write(uint16_t address, void *buf, uint16_t len){ //len in bytes
 
 void esc_hard_reset(void){
     gpio_set_direction(17,GPIO_MODE_OUTPUT);
-    gpio_set_pull_mode(17,GPIO_PULLUP_ENABLE);
     gpio_set_level(17,0);
     vTaskDelay(pdMS_TO_TICKS(100));
     gpio_set_level(17,1);
@@ -281,9 +280,21 @@ void ESC_reset(void){
     ESP_LOGW("AL_STATUS","0x%04X",al_status);
 }
 
-void ESC_init (const esc_cfg_t * cfg){
-    (void)(cfg);
-    init_spi(&etherCat_global_handle);
+void ESC_init(const esc_cfg_t *cfg)
+{
+    (void)cfg;
+    basic_init(&etherCat_global_handle);
+    esc_hard_reset();
+    bool byte_test_ok = read_byte_test(&etherCat_global_handle);
+    bool hw_cfg_ok = read_hw_cfg(&etherCat_global_handle);
+    if(byte_test_ok) ESP_LOGI("ECAT_INIT","BYTE TEST PASSED");
+    while (!hw_cfg_ok)
+    {
+      
+      hw_cfg_ok = read_hw_cfg(&etherCat_global_handle);
+      ESP_LOGW("ECAT_INIT","Waiting for LAN to becomde ready ...");
+    }
+    if(hw_cfg_ok) ESP_LOGI("ECAT_INTI","HW_CFG TEST PASSED!");
 }
 
 void ESC_ALevent(void)
