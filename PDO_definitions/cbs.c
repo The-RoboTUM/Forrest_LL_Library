@@ -4,6 +4,7 @@
 #include "utypes.h"
 #include "tasks.h"
 #include "esp_timer.h"
+#include "esp_log.h"
 
 
 _Objects Obj = {0};
@@ -13,10 +14,21 @@ _Objects Obj = {0};
     int64_t ecat_cs_cb_duration = {0};
 #endif
 
-void cb_set_outputs(){
-  return;
-}
+void cb_set_outputs(void)
+{
 
+    uint32_t received = Obj.ledperiod;
+
+    atomic_store(&led_period, Obj.ledperiod);
+
+    static uint32_t counter = 0;
+
+    if (++counter >= 1000)
+    {
+        ESP_LOGI("RX_PDO", "Received: %" PRIu32, received);
+        counter = 0;
+    }
+}
 
 void cb_get_inputs(){
     if(xSemaphoreTake(ll_semaphore,portMAX_DELAY) == pdTRUE){

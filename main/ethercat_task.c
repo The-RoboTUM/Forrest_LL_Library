@@ -9,7 +9,7 @@
 char * ECAT_TAG = "ECAT TASK";
 
 void etherCat_task(void * params){
-    const TickType_t period = pdMS_TO_TICKS(5);
+    const TickType_t period = pdMS_TO_TICKS(10);
     TickType_t last_wake_time = xTaskGetTickCount();
     #ifdef STATS_VARS
         int64_t start_time = {0};

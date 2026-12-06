@@ -21,7 +21,6 @@
 //#define IMU_ADDRESS 0x4B
 #define SHTP_HEADER_LENGTH 4
 #define MAX_PAYLOAD_LENGTH 300
-#define RECEIVCE_TIMEOUT -1
 
 static const char *TAG = "BNO085";
 

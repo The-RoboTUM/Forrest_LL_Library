@@ -1,5 +1,7 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/semphr.h"
+#include <stdint.h>
+#include <stdatomic.h>
 
 #define COLOR_RED     "\033[0;31m"
 #define COLOR_GREEN   "\033[0;32m"
@@ -23,3 +25,12 @@ extern bool ethercat_stats;
 
 void imu_task(void * params);
 void etherCat_task(void * params);
+
+void led_init();
+void led_task(void * params);
+
+
+
+extern _Atomic uint32_t led_period;
+
+

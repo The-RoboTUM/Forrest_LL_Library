@@ -68,3 +68,4 @@ const uint8_t set_angular_vel_comand[SET_FEATURE_SIZE] = {
 
 linear_acceleration_t latest_acc = {0};
 angular_vel_t latest_ang_vel = {0};
+motion_state_t latest_motion_state = {0};

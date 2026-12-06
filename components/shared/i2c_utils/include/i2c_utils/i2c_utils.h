@@ -12,6 +12,10 @@
 #define I2C_XFER_TIMEOUT_MS 200
 #define I2C_PORT_DEFAULT 0
 
+
+#define RECEIVCE_TIMEOUT -1
+
+
 extern i2c_master_bus_handle_t i2c_bus_handle;
 
 void i2c_init(void);

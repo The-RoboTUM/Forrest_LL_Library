@@ -10,6 +10,8 @@
 #include "ecat_slv.h"
 #include "cc.h"
 
+#include "esp_log.h"
+
 #define IS_RXPDO(index) ((index) >= 0x1600 && (index) < 0x1800)
 #define IS_TXPDO(index) ((index) >= 0x1A00 && (index) < 0x1C00)
 
@@ -216,6 +218,12 @@ void DIG_process (uint8_t flags)
    }
 
    /* Handle Outputs */
+   ESP_LOGI("RXPDO",
+    "flags=0x%04X, App.state=0x%04X, ALevent=0x%04X",
+    (unsigned)flags,
+    (unsigned)CC_ATOMIC_GET(ESCvar.App.state),
+    (unsigned)ESCvar.ALevent);
+
    if ((flags & DIG_PROCESS_OUTPUTS_FLAG) > 0)
    {
       if(((CC_ATOMIC_GET(ESCvar.App.state) & APPSTATE_OUTPUT) > 0) &&

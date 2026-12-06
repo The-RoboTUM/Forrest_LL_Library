@@ -23,6 +23,10 @@ typedef struct
       float ang_vel_z;
    } motionstate;
 
+   /* Outputs */
+
+   uint32_t ledperiod;
+
 } _Objects;
 
 extern _Objects Obj;
